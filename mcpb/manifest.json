@@ -1,0 +1,77 @@
+{
+  "manifest_version": "0.4",
+  "name": "geotab-fleet",
+  "display_name": "Geotab Fleet",
+  "version": "0.1.0",
+  "description": "Ask Claude about your fleet: live vehicle locations, trips and engine fault codes straight from Geotab.",
+  "long_description": "Connects Claude to your Geotab (MyGeotab) account, read-only. Ask where vehicles are right now, pull trip history with distance and drive time totals, and check engine fault codes across the fleet with plain-English fault names.\n\nYou need an API user in your MyGeotab database (view-only clearance is enough). The install guide explains how to create one in about five minutes. Your password is stored securely in your operating system's keychain and is only ever sent to Geotab.",
+  "author": {
+    "name": "Josh Turner (ContractorOS)"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.cjs"],
+      "env": {
+        "GEOTAB_SERVER": "${user_config.geotab_server}",
+        "GEOTAB_DATABASE": "${user_config.database}",
+        "GEOTAB_USERNAME": "${user_config.username}",
+        "GEOTAB_PASSWORD": "${user_config.password}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "geotab_connection_check",
+      "description": "Verify the Geotab connection and report server, database and vehicle count"
+    },
+    {
+      "name": "geotab_list_vehicles",
+      "description": "List fleet vehicles with name, VIN, plate and serial number"
+    },
+    {
+      "name": "geotab_get_vehicle_locations",
+      "description": "Live position, speed and driving state for one vehicle or the whole fleet"
+    },
+    {
+      "name": "geotab_get_trips",
+      "description": "Trip history for a vehicle over a date range, with distance and time totals"
+    },
+    {
+      "name": "geotab_get_fault_codes",
+      "description": "Engine fault codes grouped by vehicle with plain-English fault names"
+    }
+  ],
+  "user_config": {
+    "geotab_server": {
+      "type": "string",
+      "title": "Geotab server",
+      "description": "Usually my.geotab.com. Only change this if your MyGeotab web address shows a different server.",
+      "default": "my.geotab.com",
+      "required": false
+    },
+    "database": {
+      "type": "string",
+      "title": "Database (company name)",
+      "description": "The company/database name shown in your MyGeotab web address, e.g. my.geotab.com/<this part>",
+      "required": true
+    },
+    "username": {
+      "type": "string",
+      "title": "API user email",
+      "description": "The email of the API user created for this connector",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "title": "API user password",
+      "description": "Stored in your system keychain. Only sent to Geotab.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "keywords": ["geotab", "fleet", "telematics", "construction", "vehicles"],
+  "license": "MIT"
+}

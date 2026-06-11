@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers config for the hosted (Cowork / custom connector) version.
+  // Deploy with the "Deploy to Cloudflare" button in README.md, or: npx wrangler deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "geotab-mcp",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  }
+  // Secrets (set in the Cloudflare dashboard under Settings > Variables and Secrets,
+  // or via: npx wrangler secret put <NAME>):
+  //   GEOTAB_DATABASE  - your company's database name (the one in your MyGeotab URL)
+  //   GEOTAB_USERNAME  - the API user's email
+  //   GEOTAB_PASSWORD  - the API user's password
+  //   MCP_TOKEN        - a long random string; becomes part of the connector URL
+  // Optional plain variable:
+  //   GEOTAB_SERVER    - defaults to my.geotab.com
+}

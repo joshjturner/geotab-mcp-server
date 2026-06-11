@@ -1,0 +1,32 @@
+{
+  "name": "geotab-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for the Geotab (MyGeotab) fleet telematics API. Read-only fleet tools: vehicles, live locations, trips, fault codes. Runs locally in Claude Desktop (.mcpb) or hosted on Cloudflare Workers as a Claude custom connector.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck:worker": "tsc -p tsconfig.worker.json",
+    "bundle:mcpb": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=mcpb/server/index.cjs",
+    "pack:mcpb": "npm run bundle:mcpb && npx @anthropic-ai/mcpb pack mcpb geotab-fleet.mcpb",
+    "dev:worker": "npx wrangler dev",
+    "clean": "rm -rf dist mcpb/server"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@hono/mcp": "^0.1.4",
+    "@modelcontextprotocol/sdk": "^1.21.0",
+    "hono": "^4.9.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+mcpb/server/
+*.mcpb
+.wrangler/
+.dev.vars
+.DS_Store
+
+# Internal filming notes, not published
+loom/
